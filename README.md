@@ -104,12 +104,7 @@ python scripts/tokenize_and_save_corpus.py \
 ```
 ### 2. Model Evaluation
 
-Run this to evaluate all DataDecide models of a particular seed on a given validation corpus. We used shard 00000141 (randomly chosen) from WebOrganizer, which we've included in `data/train/` for your convenience.
-
-```bash
-# Submit array job for all model sizes
-sbatch scripts/eval_datadecide.slurm
-```
+Evaluate DataDecide models on a validation corpus with `src.eval`. We used shard 00000141 (randomly chosen) from WebOrganizer, which we've included in `data/train/` for your convenience.
 
 ## Meta-Model Training
 
@@ -118,23 +113,15 @@ The main experiment trains a neural network to predict future task accuracy from
 2. **Token-level losses**: Per-token cross-entropy losses from a validation set
 
 ```bash
-# Train the meta-model
-sbatch scripts/train_metaloss.slurm
-
-# Or run directly
 python -m src.meta.train --help
 ```
 
-See `scripts/train/full.sh` to reproduce our results.
-
-
 ## Scaling Law Evaluation
 
-
-Run evaluation on a cluster to compute predictions across all model sizes and seeds:
+Run evaluation to compute predictions across model sizes and seeds:
 
 ```bash
-bash scripts/eval/full.sh
+python -m src.analysis.eval_scaling_predictions --help
 ```
 
 
@@ -164,17 +151,8 @@ simple-perplexity/
 │   ├── token_dataset.py         
 │   └── tokenize_and_save_corpus.py 
 └── scripts/
-    ├── train/                   
-    │   ├── full.sh              
-    │   ├── baseline.sh          
-    │   └── probes.sh            
-    ├── eval/                    
-    │   ├── full.sh              
-    │   ├── baseline.sh          
-    │   ├── logistic.sh          
-    │   └── probes.sh            
-    └── ...                      
+    ├── collect_pythia_evals.py
+    └── convert_to_word_losses.py
 ```
-
 
 
