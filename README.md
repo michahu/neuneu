@@ -144,42 +144,18 @@ bash scripts/eval/full.sh
 ```
 
 
-## Directory Structure
+## Citation
 
-```
-simple-perplexity/
-├── src/
-│   ├── meta/                    # Meta-predictor (main experiment)
-│   │   ├── datasets/            # Dataset classes
-│   │   │   ├── base.py          
-│   │   │   ├── meta.py          
-│   │   │   └── probe.py         
-│   │   ├── model.py             # NeuNeu architecture here
-│   │   ├── train.py             # Training loop
-│   │   ├── train_probe.py       # Probe training
-│   │   ├── probes.py            # Probe models
-│   │   ├── utils.py             
-│   │   └── word_loss_converter.py
-│   ├── analysis/                # Evaluation and visualization
-│   │   ├── eval_output.py       
-│   │   ├── eval_scaling_predictions.py  # Scaling law evaluation
-│   │   ├── visualize_scaling_predictions.py  # Visualization
-│   │   └── utils.py             
-│   ├── eval.py                  # Data preprocessing
-│   ├── custom_trainer.py        
-│   ├── token_dataset.py         
-│   └── tokenize_and_save_corpus.py 
-└── scripts/
-    ├── train/                   
-    │   ├── full.sh              
-    │   ├── baseline.sh          
-    │   └── probes.sh            
-    ├── eval/                    
-    │   ├── full.sh              
-    │   ├── baseline.sh          
-    │   ├── logistic.sh          
-    │   └── probes.sh            
-    └── ...                      
+```bibtex
+@misc{hu2026neural,
+      title={Neural Neural Scaling Laws}, 
+      author={Michael Y. Hu and Jane Pan and Ayush Rajesh Jhaveri and Nicholas Lourie and Kyunghyun Cho},
+      year={2026},
+      eprint={2601.19831},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2601.19831}, 
+}                 
 ```
 
 
